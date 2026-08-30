@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PATTINI - Menu</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+        :root {
+            --bg-color: #0c0d0e;
+            --card-bg: #141618;
+            --accent-gold: #c9a050;
+            --accent-gold-hover: #e5b869;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border-color: #27272a;
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            text-align: center;
+            padding: 60px 20px 30px;
+            background: linear-gradient(
+                180deg,
+                rgba(201,160,80,0.08) 0%,
+                rgba(12,13,14,1) 100%
+            );
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--accent-gold);
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* ================= HOME BUTTON ================= */
+
+        .nav-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 10px 20px;
+
+            color: var(--text-muted);
+            background: transparent;
+
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+
+            transition: all 0.3s ease;
+        }
+
+        .nav-link-btn:hover {
+            background: var(--accent-gold);
+            color: #000;
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        /* ================= SEARCH ================= */
+
+        .search-container {
+            max-width: 500px;
+            margin: 25px auto 0;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+
+            color: var(--text-main);
+            font-size: 0.95rem;
+
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(201,160,80,0.2);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: var(--accent-gold);
+        }
+
+        /* ================= CATEGORY NAV ================= */
+
+        .category-nav {
+            position: sticky;
+            top: 0;
+
+            background: rgba(12,13,14,0.95);
+            backdrop-filter: blur(10px);
+
+            z-index: 100;
+
+            padding: 15px 10px;
+
+            border-bottom: 1px solid var(--border-color);
+
+            overflow-x: auto;
+            white-space: nowrap;
+
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .category-nav::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .category-nav::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 4px;
+        }
+
+        .nav-btn {
+            background: transparent;
+
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+
+            padding: 10px 22px;
+
+            border-radius: 25px;
+
+            cursor: pointer;
+
+            font-size: 0.9rem;
+            font-family: var(--font-body);
+
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            background: var(--accent-gold);
+            color: #000;
+
+            font-weight: 600;
+
+            border-color: var(--accent-gold);
+        }
+
+        /* ================= MAIN ================= */
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .menu-section {
+            margin-bottom: 60px;
+        }
+
+        /* ================= SECTION TITLE ================= */
+
+        .section-title {
+            font-family: var(--font-heading);
+
+            font-size: 2rem;
+
+            color: var(--accent-gold);
+
+            border-bottom: 2px solid var(--accent-gold);
+
+            display: inline-block;
+
+            padding-bottom: 8px;
+            margin-bottom: 30px;
+
+            letter-spacing: 2px;
+        }
+
+        /* ==================================================
+           SUBSECTION ACCORDION
+           ================================================== */
+
+        .subsection-title {
+            font-size: 1.55rem;
+            font-weight: 600;
+
+            color: var(--accent-gold);
+
+            margin: 30px 0 18px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            cursor: pointer;
+            user-select: none;
+
+            transition: all 0.3s ease;
+        }
+
+        .subsection-title:hover {
+            color: var(--accent-gold-hover);
+
+            transform: translateX(3px);
+        }
+
+        /* Arrow */
+
+        .subsection-title::before {
+            content: '\f078';
+
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+
+            font-size: 0.8rem;
+
+            color: var(--accent-gold);
+
+            transition: transform 0.3s ease;
+
+            flex-shrink: 0;
+        }
+
+        /* Rotate arrow */
+
+        .subsection-title.active::before {
+            transform: rotate(180deg);
+        }
+
+        /* Line */
+
+        .subsection-title::after {
+            content: '';
+
+            flex: 1;
+
+            height: 1px;
+
+            background: #3a3327;
+        }
+
+        /* ================= ACCORDION CONTENT ================= */
+
+        .accordion-content {
+            display: none !important;
+        }
+
+        .accordion-content.open {
+            display: grid !important;
+        }
+
+        /* ================= GRID ================= */
+
+        .items-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fill, minmax(350px, 1fr));
+
+            gap: 20px;
+        }
+
+        /* ================= MENU CARD ================= */
+
+        .menu-card {
+            background: var(--card-bg);
+
+            border: 1px solid var(--border-color);
+
+            border-radius: 12px;
+
+            padding: 22px;
+
+            display: flex;
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            transition:
+                transform 0.3s ease,
+                border-color 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+
+            border-color: var(--accent-gold);
+        }
+
+        .card-header {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: flex-start;
+
+            gap: 15px;
+
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+
+            font-weight: 600;
+
+            color: var(--text-main);
+        }
+
+        .card-price {
+            font-weight: 700;
+
+            color: var(--accent-gold);
+
+            font-size: 1.05rem;
+
+            white-space: nowrap;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+
+            font-size: 0.88rem;
+
+            line-height: 1.5;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+
+            padding: 40px 20px;
+
+            border-top: 1px solid var(--border-color);
+
+            color: var(--text-muted);
+
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--accent-gold);
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 768px) {
+
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-nav {
+                justify-content: flex-start;
+            }
+
+            .subsection-title {
+                font-size: 1.35rem;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+
+
+        <h1>PATTINI</h1>
+
+        <p>FINE ITALIAN CUISINE & COFFEE</p>
+
+        <div class="search-container">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                onkeyup="filterMenu()"
+                placeholder="Search dishes, drinks or prices..."
+            >
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= CATEGORY NAV ================= -->
+
+    <nav class="category-nav">
+        <a href="https://munora-eg.github.io/PATTINI/" class="nav-link-btn">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+        <button
+            class="nav-btn active"
+            onclick="filterCategory('all', this)"
+        >
+            All
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="filterCategory('breakfast', this)"
+        >
+            Breakfast
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="filterCategory('antipasti', this)"
+        >
+            Antipasti & Salads
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="filterCategory('pizza', this)"
+        >
+            Pizza
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="filterCategory('pasta', this)"
+        >
+            Pasta & Risotto
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="filterCategory('mains', this)"
+        >
+            Main Courses
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="filterCategory('desserts', this)"
+        >
+            Desserts
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="filterCategory('beverages', this)"
+        >
+            Beverages
+        </button>
+
+    </nav>
+
+
+    <!-- ================= MENU ================= -->
+
+    <main class="menu-container">
+
+
+        <!-- ================= BREAKFAST ================= -->
+
+        <section id="breakfast" class="menu-section">
+
+            <h2 class="section-title">
+                Breakfast
+            </h2>
+
+
+            <!-- Italian Bread Eggs -->
+
+            <h3 class="subsection-title">
+                Italian Bread Eggs
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Italian Salmon Benedict
+                        </span>
+
+                        <span class="card-price">
+                            EGP 495
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Smoked salmon & poached eggs on our signature
+                        freshly baked Italian bread with Philadelphia
+                        cream cheese, topped with hollandaise.
+                        Served with mixed salad.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Truffle Cacio e Pepe Omelette
+                        </span>
+
+                        <span class="card-price">
+                            EGP 495
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Freshly baked signature Italian bread layered
+                        with cacio e pepe sauce, crowned by an omelette
+                        stuffed with truffle paste and sautéed mushrooms,
+                        garnished with sun-dried tomatoes.
+                        Served with mixed salad.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Pesto Edamame Omelette
+                        </span>
+
+                        <span class="card-price">
+                            EGP 430
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Freshly baked signature Italian bread smeared
+                        with a pesto-edamame blend, crowned with a
+                        feta-filled omelette and avocado.
+                        Served with mixed salad.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Italian Feteer -->
+
+            <h3 class="subsection-title">
+                Italian Feteer
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Quattro Formaggi Feteer
+                        </span>
+
+                        <span class="card-price">
+                            EGP 575
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Flaky golden pastry filled with a velvety blend
+                        of fiori di latte, cheddar, roumi, aged Parmesan
+                        & green olives.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Italian Sausage Feteer
+                        </span>
+
+                        <span class="card-price">
+                            EGP 550
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Flaky golden pastry filled with a mix of cheese,
+                        black olive, bell peppers & Italian sausage.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Pepperoni Feteer
+                        </span>
+
+                        <span class="card-price">
+                            EGP 520
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Flaky golden pastry filled with pepperoni
+                        & a mix of cheese.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Tagines -->
+
+            <h3 class="subsection-title">
+                Tagines
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Bresola Scrambled Eggs
+                        </span>
+
+                        <span class="card-price">
+                            EGP 465
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Silky scrambled eggs with tender ribbons of
+                        premium bresaola. Served with mini freshly
+                        baked Italian breads and crispy fries.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Italian Sausage Tagine
+                        </span>
+
+                        <span class="card-price">
+                            EGP 465
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Robust Italian sausages slow-simmered with
+                        deeply caramelized onions, fragrant Italian
+                        herbs and a rich marinara.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Eggs -->
+
+            <h3 class="subsection-title">
+                Eggs
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Egg Quesadillas
+                        </span>
+
+                        <span class="card-price">
+                            EGP 390
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Blend of mixed cheese omelette, olives,
+                        bell peppers in tortilla bread.
+                        Caramelized Onion +EGP 35.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Mixed Cheese Omelette
+                        </span>
+
+                        <span class="card-price">
+                            EGP 350
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        A mix of Parmigiana, Cheddar Cheese &
+                        Emmental Cheese rolled up in our special
+                        omelette, served with a sourdough loaf.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Cheesy Mushroom & Spinach Omelette
+                        </span>
+
+                        <span class="card-price">
+                            EGP 350
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Mushrooms, spinach, mix of cheese & eggs,
+                        served with mix greens & country loaf.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Breakfast Sandwiches -->
+
+            <h3 class="subsection-title">
+                Breakfast Sandwiches
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Club Sandwich
+                        </span>
+
+                        <span class="card-price">
+                            EGP 395
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Grilled chicken breast, fresh turkey,
+                        fried eggs, guacamole, tomatoes, fresh leaves,
+                        honey mustard, cheddar cheese & pickles
+                        in our special sourdough loaf.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Country Salmone
+                        </span>
+
+                        <span class="card-price">
+                            EGP 425
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Smoked salmon, teriyaki cream, cream cheese,
+                        arugula, onions & pickles served on a country
+                        sourdough loaf.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Grilled Chicken Pancetta
+                        </span>
+
+                        <span class="card-price">
+                            EGP 350
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Marinated chicken breast, mozzarella di buffalo,
+                        sundried tomatoes, olive oil & pesto served
+                        in sourdough loaf.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Breakfast Sweets -->
+
+            <h3 class="subsection-title">
+                Breakfast Sweets
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Lemon Ricotta Brioche
+                        </span>
+
+                        <span class="card-price">
+                            EGP 400
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Soft, buttery brioche infused with fresh lemon
+                        and sweet ricotta cream.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+                        <span class="card-title">
+                            Tiramisu Bread
+                        </span>
+
+                        <span class="card-price">
+                            EGP 375
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Signature bread soaked in rich espresso
+                        with creamy mascarpone layers.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             ANTIPASTI
+             ===================================================== -->
+
+        <section id="antipasti" class="menu-section">
+
+            <h2 class="section-title">
+                Antipasti & Insalata
+            </h2>
+
+
+            <h3 class="subsection-title">
+                Soups
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Crema di Funghi</span>
+                        <span class="card-price">EGP 135</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Chicken a la Crème</span>
+                        <span class="card-price">EGP 135</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">French Onion Soup</span>
+                        <span class="card-price">EGP 125</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Shrimp Coco Bisque</span>
+                        <span class="card-price">EGP 185</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Tomato & Cream</span>
+                        <span class="card-price">EGP 125</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <h3 class="subsection-title">
+                Starters & Sharing
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Pistachio Burattini</span>
+                        <span class="card-price">EGP 375</span>
+                    </div>
+
+                    <p class="card-desc">
+                        Burrata cheese, topped with pistachio &
+                        pistachio cream, arugula, cherry tomatoes,
+                        figs & aceto di balsamico.
+                    </p>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">
+                            Crisp Roasted Cacio e Pepe Cream
+                        </span>
+
+                        <span class="card-price">
+                            EGP 290
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Golden-crisp potato cubes enrobed in
+                        cacio e pepe cream, truffle paste and
+                        cracked black pepper.
+                    </p>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">
+                            Mango Salmon Tartar
+                        </span>
+
+                        <span class="card-price">
+                            EGP 390
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Smoked salmon, fresh mango cubes,
+                        avocado cubes topped with special soy
+                        sauce and served with shrimp crackers.
+                    </p>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">
+                            Pattini's Steak Bread
+                        </span>
+
+                        <span class="card-price">
+                            EGP 365
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Pattini's homemade special dough topped
+                        with shredded beef, mozzarella cheese,
+                        parmigiana cheese & homemade onion chutney.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <h3 class="subsection-title">
+                Salads (Insalata)
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">
+                            Salmon Crab Salad
+                        </span>
+
+                        <span class="card-price">
+                            EGP 545
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Fresh mixed green leaves, smoked salmon,
+                        crab sticks, raspberries, roasted almonds,
+                        sunflower seeds, cherry tomatoes, avocado,
+                        red cabbage, onions & shredded carrots.
+                    </p>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">
+                            Spinach Feta Salad
+                        </span>
+
+                        <span class="card-price">
+                            EGP 395
+                        </span>
+                    </div>
+
+                    <p class="card-desc">
+                        Spinach, mixed leaves, feta cheese, berries,
+                        red cabbage, avocado, sunflower seeds,
+                        cucumbers & caramelized walnuts.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PIZZA ================= -->
+
+        <section id="pizza" class="menu-section">
+
+            <h2 class="section-title">
+                Pizza
+            </h2>
+
+
+            <h3 class="subsection-title">
+                Pizza Selection
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Buffalina
+                        </span>
+
+                        <span class="card-price">
+                            EGP 320
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Mozzarella di Buffala, tomato sauce,
+                        cherry tomatoes, olive oil & pesto.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Gamberetti Cacio e Pepe
+                        </span>
+
+                        <span class="card-price">
+                            EGP 560
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Pecorino Romano cheese, hot honey shrimps,
+                        Parmigiana cheese & ground black pepper.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Romano Beef Stracciatella
+                        </span>
+
+                        <span class="card-price">
+                            EGP 560
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Pesto base, pecorino romano paste,
+                        tender sweet chili shredded beef,
+                        sesame, creamy stracciatella and
+                        mozzarella di bufala.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Chicken Pesto
+                        </span>
+
+                        <span class="card-price">
+                            EGP 390
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Mozzarella di Bufala, tomato sauce,
+                        oregano, chicken, pesto sauce & fresh basil.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Pepperoni
+                        </span>
+
+                        <span class="card-price">
+                            EGP 360
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Mozzarella di Bufala, tomato sauce,
+                        Italian pepperoni & basil leaves.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Quattro Formaggio
+                        </span>
+
+                        <span class="card-price">
+                            EGP 360
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Mozzarella di Bufala, Gorgonzola,
+                        Brie, Parmigiano & mixed Italian herbs.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PASTA ================= -->
+
+        <section id="pasta" class="menu-section">
+
+            <h2 class="section-title">
+                Pasta, Risotto & Gnocchi
+            </h2>
+
+
+            <h3 class="subsection-title">
+                Pasta
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Shrimp Alla Puttanesca
+                        </span>
+
+                        <span class="card-price">
+                            EGP 545
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Shrimp, tomato sauce, capers topped
+                        with stracciatella cheese & olive oil.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Lasagna Gratinato
+                        </span>
+
+                        <span class="card-price">
+                            EGP 445
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Slow-cooked Bolognese beef, tomato sauce,
+                        velvety béchamel sauce, fresh pasta sheets,
+                        Parmesan & panko crumbs.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Pesto Alla Trapenese
+                        </span>
+
+                        <span class="card-price">
+                            EGP 370
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Traditional Sicilian blend of fresh basil,
+                        oven-ripened tomatoes, garlic, toasted almonds
+                        & Pecorino Romano cheese.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Dijon Beef Pasta
+                        </span>
+
+                        <span class="card-price">
+                            EGP 495
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Sautéed beef strips, al dente pasta in rich
+                        creamy Dijon mustard sauce, garlic, herbs
+                        & Parmesan.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="subsection-title">
+                Risotto
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Quattro Funghi Risotto
+                        </span>
+
+                        <span class="card-price">
+                            EGP 460
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Porcini, Shiitake, Portobello & White Mushroom,
+                        truffle oil, risotto, fresh cream & Parmigiana.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Lemon Prawn Risotto
+                        </span>
+
+                        <span class="card-price">
+                            EGP 510
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Lemon, shrimps, superfino risotto,
+                        fresh cream, basil topped with parmigiana.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="subsection-title">
+                Gnocchi
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Gnocchi Cinque Formaggio
+                        </span>
+
+                        <span class="card-price">
+                            EGP 350
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Mozzarella Di Buffalo, Parmigiana,
+                        Gorgonzola, Pecorino Romano & Provolone.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Tartufo Gnocchi
+                        </span>
+
+                        <span class="card-price">
+                            EGP 575
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Homemade gnocchi infused in authentic
+                        Italian truffle paste & minced meat.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MAINS ================= -->
+
+        <section id="mains" class="menu-section">
+
+            <h2 class="section-title">
+                Main Courses
+            </h2>
+
+
+            <h3 class="subsection-title">
+                Beef Specialties
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Sundried Truffle Beef
+                        </span>
+
+                        <span class="card-price">
+                            EGP 725
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Beef medallions in creamy buffalo sundried
+                        tomato sauce, portobello mushrooms & truffle oil.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Cacio e Pepe Beef
+                        </span>
+
+                        <span class="card-price">
+                            EGP 725
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Tenderloin beef in Cacio e Pepe sauce,
+                        Pecorino, crunchy walnuts.
+                        Served with potato wedges.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Tartufona Beef Tenderloin
+                        </span>
+
+                        <span class="card-price">
+                            EGP 750
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Juicy beef tenderloin chunk slow cooked
+                        in authentic truffle creamy sauce.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="subsection-title">
+                Chicken Specialties
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Pollo Alla Parmigiana
+                        </span>
+
+                        <span class="card-price">
+                            EGP 545
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Panko breaded chicken breast, tomato peeled
+                        sauce, cheddar, Parmesan & melted buffalo mozzarella.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Lemon Basil Chicken
+                        </span>
+
+                        <span class="card-price">
+                            EGP 495
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Grilled chicken in lemon butter sauce & basil,
+                        goat cheese, pesto & roasted almonds.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Creamy Tuscan Chicken
+                        </span>
+
+                        <span class="card-price">
+                            EGP 495
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Marinated grilled chicken, spinach,
+                        sun dried tomatoes in special creamy sauce.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="subsection-title">
+                Fish & Seafood
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Grilled Salmon
+                        </span>
+
+                        <span class="card-price">
+                            EGP 725
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Norwegian fresh grilled salmon with choice
+                        of Teriyaki, Sriracha or Lemon Dill Sauce.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Gamberetti Funghetti
+                        </span>
+
+                        <span class="card-price">
+                            EGP 790
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Porcini & wild mushrooms with prawns
+                        in velvety bisque beneath crisp pizza crust.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DESSERTS ================= -->
+
+        <section id="desserts" class="menu-section">
+
+            <h2 class="section-title">
+                Desserts
+            </h2>
+
+
+            <h3 class="subsection-title">
+                Desserts
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            The P’s Tiramisu
+                        </span>
+
+                        <span class="card-price">
+                            EGP 290
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            The Berries Panna Cotta
+                        </span>
+
+                        <span class="card-price">
+                            EGP 225
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Lemon Crème Brûlée
+                        </span>
+
+                        <span class="card-price">
+                            EGP 225
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        A rich lemon-infused custard creme
+                        with a crackly torched sugar top.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Italian Cheese Cake
+                        </span>
+
+                        <span class="card-price">
+                            EGP 290
+                        </span>
+
+                    </div>
+
+                    <p class="card-desc">
+                        Light airy blend of ricotta & mascarpone
+                        cheese with cinnamon crumbs.
+                    </p>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Tarte Au Citron
+                        </span>
+
+                        <span class="card-price">
+                            EGP 195
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Tarte Raspberry
+                        </span>
+
+                        <span class="card-price">
+                            EGP 195
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BEVERAGES ================= -->
+
+        <section id="beverages" class="menu-section">
+
+            <h2 class="section-title">
+                Beverages
+            </h2>
+
+
+            <h3 class="subsection-title">
+                Hot Drinks & Tea
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Mixed Herbs</span>
+                        <span class="card-price">EGP 60</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Chocolate Marshmallow</span>
+                        <span class="card-price">EGP 60</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">English Breakfast Tea</span>
+                        <span class="card-price">EGP 35</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Flavored Tea</span>
+                        <span class="card-price">EGP 35</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <h3 class="subsection-title">
+                Hot & Iced Coffee
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Espresso</span>
+                        <span class="card-price">EGP 65</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Doppio</span>
+                        <span class="card-price">EGP 80</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Cappuccino</span>
+                        <span class="card-price">EGP 105</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Flat White</span>
+                        <span class="card-price">EGP 105</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Pistachio Latte</span>
+                        <span class="card-price">EGP 125</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-header">
+                        <span class="card-title">Iced Coffee</span>
+                        <span class="card-price">EGP 85</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <h3 class="subsection-title">
+                Smoothies, Mojitos & Fresh Juices
+            </h3>
+
+            <div class="items-grid accordion-content">
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Blueberry / Strawberry / Mango Shake
+                        </span>
+
+                        <span class="card-price">
+                            EGP 140
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Classic / Raspberry / Blueberry / Passion Mojito
+                        </span>
+
+                        <span class="card-price">
+                            EGP 115
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Avo Kiwi Mocktail
+                        </span>
+
+                        <span class="card-price">
+                            EGP 170
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="menu-card">
+
+                    <div class="card-header">
+
+                        <span class="card-title">
+                            Fresh Juices
+                        </span>
+
+                        <span class="card-price">
+                            EGP 75
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            &copy; 2026
+            <span>PATTINI Restaurant</span>.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        /*
+         * ACCORDION
+         *
+         * كل الـ subsections مقفولة عند بداية الصفحة.
+         * تقدر تفتح أكتر من واحدة في نفس الوقت.
+         */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const titles =
+                document.querySelectorAll(".subsection-title");
+
+            titles.forEach(function (title) {
+
+                /* تأكيد إن البداية مقفولة */
+                title.classList.remove("active");
+
+                const content =
+                    title.nextElementSibling;
+
+                if (content) {
+                    content.classList.remove("open");
+                }
+
+
+                title.addEventListener("click", function () {
+
+                    const content =
+                        title.nextElementSibling;
+
+                    if (!content) return;
+
+                    /*
+                     * Toggle
+                     * فتح / قفل نفس الـ subsection
+                     */
+
+                    title.classList.toggle("active");
+
+                    content.classList.toggle("open");
+
+                });
+
+            });
+
+        });
+
+
+        /* ================= CATEGORY FILTER ================= */
+
+        function filterCategory(category, btn) {
+
+            const sections =
+                document.querySelectorAll(".menu-section");
+
+            const buttons =
+                document.querySelectorAll(".nav-btn");
+
+
+            buttons.forEach(function (button) {
+
+                button.classList.remove("active");
+
+            });
+
+
+            btn.classList.add("active");
+
+
+            sections.forEach(function (section) {
+
+                if (
+                    category === "all" ||
+                    section.id === category
+                ) {
+
+                    section.style.display = "block";
+
+                } else {
+
+                    section.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+
+        /* ================= LIVE SEARCH ================= */
+
+        function filterMenu() {
+
+            const input =
+                document
+                .getElementById("searchInput")
+                .value
+                .toLowerCase()
+                .trim();
+
+
+            const cards =
+                document.querySelectorAll(".menu-card");
+
+
+            cards.forEach(function (card) {
+
+                const text =
+                    card.innerText.toLowerCase();
+
+
+                if (text.includes(input)) {
+
+                    card.style.display = "flex";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
